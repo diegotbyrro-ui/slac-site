@@ -1,0 +1,9 @@
+{
+  "name": "SLAC Centro Médico",
+  "short_name": "SLAC",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#176fbd",
+  "icons": [{"src": "assets/logo-slac-transparent.png", "sizes": "1216x510", "type": "image/png", "purpose": "any"}]
+}
