@@ -225,93 +225,128 @@
       </div>
     </section>
 
-    <section class="section units" id="unidades">
+    <section class="section interactive-units" id="unidades" aria-labelledby="interactive-units-title">
       <div class="container">
-        <div class="section-heading section-heading--split reveal">
-          <div>
+        <div class="interactive-units__header reveal">
+          <div class="interactive-units__intro">
             <div class="eyebrow"><span></span> Onde estamos</div>
-            <h2>Encontre a SLAC mais perto de você.</h2>
+            <h2 id="interactive-units-title">Nossas unidades</h2>
+            <p>Encontre a unidade SLAC mais próxima e veja os serviços disponíveis.</p>
           </div>
-          <div class="unit-search">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-            <input id="unit-search" type="search" placeholder="Buscar por cidade" aria-label="Buscar unidade por cidade" />
+
+          <div class="interactive-units__tools" aria-label="Ferramentas para localizar unidades">
+            <label class="interactive-units__search" for="interactive-unit-search">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <input id="interactive-unit-search" type="search" placeholder="Buscar por cidade ou unidade" autocomplete="off" />
+            </label>
+            <div class="interactive-units__filters" role="group" aria-label="Filtrar unidades por serviço">
+              <button class="is-active" type="button" data-unit-filter="todos" aria-pressed="true">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+                Todos
+              </button>
+              <button type="button" data-unit-filter="consultas" aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v5a4 4 0 0 0 8 0V3M4 3h4M12 3h4M14 13v2a4 4 0 0 0 8 0v-2"/><circle cx="20" cy="10" r="2"/></svg>
+                Consultas
+              </button>
+              <button type="button" data-unit-filter="laboratorio" aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 8a3 3 0 0 0 2.6 4.5h8.8A3 3 0 0 0 19 17l-5-8V3"/><path d="M7.5 15h9"/></svg>
+                Laboratório
+              </button>
+              <button type="button" data-unit-filter="imagem" aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M5 17l4-4 3 3 3-4 4 5"/></svg>
+                Imagem
+              </button>
+              <button type="button" data-unit-filter="coleta" aria-pressed="false">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3s6 6.1 6 11a6 6 0 0 1-12 0c0-4.9 6-11 6-11z"/></svg>
+                Coleta
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="unit-grid" id="unit-grid">
-          <article class="unit-card reveal" data-city="porto calvo">
-            <div class="unit-card__top"><span class="unit-badge">Matriz</span><span class="unit-city">Porto Calvo</span></div>
-            <p>R. Prof. Guedes de Miranda, 04<br />Centro — Porto Calvo/AL</p>
-            <div class="unit-card__info">
-              <a href="tel:+558232922010"><strong>Telefone</strong><span>(82) 3292-2010 / 3292-1229</span></a>
-              <a href="https://wa.me/5582994099797" target="_blank" rel="noopener"><strong>WhatsApp</strong><span>(82) 99409-9797</span></a>
-              <div><strong>Horários</strong><span>Seg. a sex.: 6h30–17h · Sáb.: 7h–12h</span></div>
-            </div>
-            <div class="unit-card__services"><span>Consultas</span><span>Laboratório</span><span>Imagem</span></div>
-            <div class="unit-card__actions"><button data-open-schedule data-unit="Porto Calvo">Agendar</button><a href="https://www.google.com/maps/search/?api=1&query=R.+Prof.+Guedes+de+Miranda+04+Porto+Calvo+AL" target="_blank" rel="noopener">Ver mapa</a></div>
-          </article>
-          <article class="unit-card reveal" data-city="maceio maceió">
-            <div class="unit-card__top"><span class="unit-badge unit-badge--blue">Diagnóstico</span><span class="unit-city">Maceió</span></div>
-            <p>Rua São Paulo<br />Tabuleiro do Martins — Maceió/AL</p>
-            <div class="unit-card__info">
-              <a href="https://wa.me/5582998290966" target="_blank" rel="noopener"><strong>WhatsApp</strong><span>(82) 99829-0966</span></a>
-              <div><strong>Atendimento</strong><span>Consultas e exames conforme agenda semanal</span></div>
-            </div>
-            <div class="unit-card__services"><span>Consultas</span><span>Laboratório</span><span>Tomografia</span><span>Imagem</span></div>
-            <div class="unit-card__actions"><button data-open-schedule data-unit="Maceió">Agendar</button><a href="https://www.google.com/maps/search/?api=1&query=SLAC+Centro+Medico+Maceio+Rua+Sao+Paulo" target="_blank" rel="noopener">Ver mapa</a></div>
-          </article>
-          <article class="unit-card reveal" data-city="maragogi">
-            <div class="unit-card__top"><span class="unit-badge unit-badge--soft">Unidade</span><span class="unit-city">Maragogi</span></div>
-            <p>R. José Buarque Sampaio<br />Maragogi/AL</p>
-            <div class="unit-card__info"><div><strong>Central de atendimento</strong><span>(82) 99409-9797</span></div></div>
-            <div class="unit-card__services"><span>Laboratório</span><span>Coleta</span></div>
-            <div class="unit-card__actions"><button data-open-schedule data-unit="Maragogi">Agendar</button><a href="https://www.google.com/maps/search/?api=1&query=Rua+Jose+Buarque+Sampaio+Maragogi+AL" target="_blank" rel="noopener">Ver mapa</a></div>
-          </article>
-          <article class="unit-card reveal" data-city="matriz de camaragibe">
-            <div class="unit-card__top"><span class="unit-badge unit-badge--soft">Unidade</span><span class="unit-city">Matriz de Camaragibe</span></div>
-            <p>R. Dr. Luiz Moreira, 335<br />Centro — Matriz de Camaragibe/AL</p>
-            <div class="unit-card__info"><div><strong>Central de atendimento</strong><span>(82) 99409-9797</span></div></div>
-            <div class="unit-card__services"><span>Laboratório</span><span>Coleta</span></div>
-            <div class="unit-card__actions"><button data-open-schedule data-unit="Matriz de Camaragibe">Agendar</button><a href="https://www.google.com/maps/search/?api=1&query=Rua+Dr+Luiz+Moreira+335+Matriz+de+Camaragibe+AL" target="_blank" rel="noopener">Ver mapa</a></div>
-          </article>
-          <article class="unit-card reveal" data-city="porto de pedras">
-            <div class="unit-card__top"><span class="unit-badge unit-badge--soft">Unidade</span><span class="unit-city">Porto de Pedras</span></div>
-            <p>Ladeira Antônio Francisco Ramos, S/N<br />Porto de Pedras/AL</p>
-            <div class="unit-card__info"><div><strong>Central de atendimento</strong><span>(82) 99409-9797</span></div></div>
-            <div class="unit-card__services"><span>Laboratório</span><span>Coleta</span></div>
-            <div class="unit-card__actions"><button data-open-schedule data-unit="Porto de Pedras">Agendar</button><a href="https://www.google.com/maps/search/?api=1&query=Ladeira+Antonio+Francisco+Ramos+Porto+de+Pedras+AL" target="_blank" rel="noopener">Ver mapa</a></div>
-          </article>
-          <article class="unit-card reveal" data-city="sao luis do quitunde são luís do quitunde">
-            <div class="unit-card__top"><span class="unit-badge unit-badge--soft">Unidade</span><span class="unit-city">São Luís do Quitunde</span></div>
-            <p>R. Dr. Coelho Cavalcante<br />São Luís do Quitunde/AL</p>
-            <div class="unit-card__info"><div><strong>Central de atendimento</strong><span>(82) 99409-9797</span></div></div>
-            <div class="unit-card__services"><span>Laboratório</span><span>Coleta</span></div>
-            <div class="unit-card__actions"><button data-open-schedule data-unit="São Luís do Quitunde">Agendar</button><a href="https://www.google.com/maps/search/?api=1&query=Rua+Dr+Coelho+Cavalcante+Sao+Luis+do+Quitunde+AL" target="_blank" rel="noopener">Ver mapa</a></div>
-          </article>
-          <article class="unit-card reveal extra-unit" data-city="joaquim gomes" hidden>
-            <div class="unit-card__top"><span class="unit-badge unit-badge--soft">Unidade</span><span class="unit-city">Joaquim Gomes</span></div>
-            <p>R. Dr. Teófilo de Barros, 22<br />Centro — Joaquim Gomes/AL</p>
-            <div class="unit-card__info"><div><strong>Central de atendimento</strong><span>(82) 99409-9797</span></div></div>
-            <div class="unit-card__services"><span>Laboratório</span><span>Coleta</span></div>
-            <div class="unit-card__actions"><button data-open-schedule data-unit="Joaquim Gomes">Agendar</button><a href="https://www.google.com/maps/search/?api=1&query=Rua+Dr+Teofilo+de+Barros+22+Joaquim+Gomes+AL" target="_blank" rel="noopener">Ver mapa</a></div>
-          </article>
-          <article class="unit-card reveal extra-unit" data-city="novo lino" hidden>
-            <div class="unit-card__top"><span class="unit-badge unit-badge--soft">Unidade</span><span class="unit-city">Novo Lino</span></div>
-            <p>R. do Comércio<br />Centro — Novo Lino/AL</p>
-            <div class="unit-card__info"><div><strong>Central de atendimento</strong><span>(82) 99409-9797</span></div></div>
-            <div class="unit-card__services"><span>Laboratório</span><span>Coleta</span></div>
-            <div class="unit-card__actions"><button data-open-schedule data-unit="Novo Lino">Agendar</button><a href="https://www.google.com/maps/search/?api=1&query=Rua+do+Comercio+Novo+Lino+AL" target="_blank" rel="noopener">Ver mapa</a></div>
-          </article>
-          <article class="unit-card reveal extra-unit" data-city="flexeiras" hidden>
-            <div class="unit-card__top"><span class="unit-badge unit-badge--soft">Unidade</span><span class="unit-city">Flexeiras</span></div>
-            <p>R. Cel. Alcântara, 35<br />Centro — Flexeiras/AL</p>
-            <div class="unit-card__info"><div><strong>Central de atendimento</strong><span>(82) 99409-9797</span></div></div>
-            <div class="unit-card__services"><span>Laboratório</span><span>Coleta</span></div>
-            <div class="unit-card__actions"><button data-open-schedule data-unit="Flexeiras">Agendar</button><a href="https://www.google.com/maps/search/?api=1&query=Rua+Coronel+Alcantara+35+Flexeiras+AL" target="_blank" rel="noopener">Ver mapa</a></div>
-          </article>
+        <div class="interactive-units__tabs reveal" role="tablist" aria-label="Selecionar unidade por cidade">
+          <button class="is-active" type="button" role="tab" aria-selected="true" data-unit-tab="maceio"><strong>Maceió</strong><span>Diagnóstico</span></button>
+          <button type="button" role="tab" aria-selected="false" data-unit-tab="porto-calvo"><strong>Porto Calvo</strong><span>Matriz</span></button>
+          <button type="button" role="tab" aria-selected="false" data-unit-tab="maragogi"><strong>Maragogi</strong><span>Unidade</span></button>
+          <button type="button" role="tab" aria-selected="false" data-unit-tab="matriz-de-camaragibe"><strong>Matriz de Camaragibe</strong><span>Unidade</span></button>
+          <button type="button" role="tab" aria-selected="false" data-unit-tab="porto-de-pedras"><strong>Porto de Pedras</strong><span>Unidade</span></button>
+          <button type="button" role="tab" aria-selected="false" data-unit-tab="sao-luis-do-quitunde"><strong>São Luís do Quitunde</strong><span>Unidade</span></button>
+          <button type="button" role="tab" aria-selected="false" data-unit-tab="joaquim-gomes"><strong>Joaquim Gomes</strong><span>Unidade</span></button>
+          <button type="button" role="tab" aria-selected="false" data-unit-tab="novo-lino"><strong>Novo Lino</strong><span>Unidade</span></button>
+          <button type="button" role="tab" aria-selected="false" data-unit-tab="flexeiras"><strong>Flexeiras</strong><span>Unidade</span></button>
         </div>
-        <p class="no-results" id="no-results" hidden>Nenhuma unidade encontrada com esse nome.</p>
-        <div class="center-action reveal"><button class="button button--soft" id="show-all-units">Ver todas as 9 unidades</button></div>
+
+        <div class="interactive-units__stage reveal reveal--delay">
+          <article class="interactive-unit-feature" id="interactive-unit-feature" aria-live="polite">
+            <div class="interactive-unit-feature__topline">
+              <span class="interactive-unit-feature__status"><i></i> Unidade selecionada</span>
+              <span class="interactive-unit-feature__highlight">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.9L12 3z"/></svg>
+                Unidade destaque
+              </span>
+            </div>
+
+            <div class="interactive-unit-feature__body">
+              <div class="interactive-unit-feature__copy">
+                <span class="interactive-unit-feature__badge" id="featured-unit-badge">Diagnóstico</span>
+                <h3 id="featured-unit-city">Maceió</h3>
+                <p class="interactive-unit-feature__address" id="featured-unit-address">Rua São Paulo — Tabuleiro do Martins, Maceió/AL</p>
+
+                <div class="interactive-unit-feature__contacts">
+                  <a id="featured-unit-phone" href="tel:+5582994099797">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.7 19.7 0 0 1-8.6-3.1 19.3 19.3 0 0 1-6-6A19.7 19.7 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z"/></svg>
+                    <span><small id="featured-unit-phone-label">Central de atendimento</small><strong id="featured-unit-phone-value">(82) 99409-9797</strong></span>
+                  </a>
+                  <a id="featured-unit-whatsapp" href="https://wa.me/5582998290966" target="_blank" rel="noopener">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 15.5A8.4 8.4 0 0 1 12.4 20a8.5 8.5 0 0 1-4.2-1.1L4 20l1.1-4A8.5 8.5 0 1 1 20 15.5z"/><path d="M9 9.5c.5 2 2 3.5 4 4l1.3-1.1c.2-.2.5-.2.7-.1l2 .9"/></svg>
+                    <span><small>WhatsApp</small><strong id="featured-unit-whatsapp-value">(82) 99829-0966</strong></span>
+                  </a>
+                  <div class="interactive-unit-feature__hours">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <span><small>Horários de atendimento</small><strong id="featured-unit-hours">Consulte a agenda semanal</strong></span>
+                  </div>
+                </div>
+
+                <div class="interactive-unit-feature__services-wrap">
+                  <strong>Serviços disponíveis</strong>
+                  <div class="interactive-unit-feature__services" id="featured-unit-services"></div>
+                </div>
+
+                <div class="interactive-unit-feature__actions">
+                  <button class="button button--primary button--large" id="featured-unit-schedule" data-open-schedule data-unit="Maceió">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+                    Agendar atendimento
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </button>
+                  <a class="button button--outline button--large" id="featured-unit-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=SLAC+Centro+Medico+Maceio+Rua+Sao+Paulo" target="_blank" rel="noopener">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                    Ver no mapa
+                  </a>
+                </div>
+              </div>
+              <div class="interactive-unit-feature__illustration" aria-hidden="true">
+                <div class="interactive-unit-feature__building"><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="interactive-unit-feature__pin"><img src="assets/logo-slac-transparent.png" alt="" /></div>
+              </div>
+            </div>
+          </article>
+
+          <div class="interactive-unit-map">
+            <iframe id="featured-unit-map" title="Mapa da unidade SLAC Maceió" src="https://www.google.com/maps?q=SLAC%20Centro%20M%C3%A9dico%20Macei%C3%B3%20Rua%20S%C3%A3o%20Paulo&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="interactive-unit-map__card">
+              <strong id="map-unit-city">Maceió</strong>
+              <span id="map-unit-address">Rua São Paulo — Tabuleiro do Martins</span>
+              <a id="map-unit-details" href="https://www.google.com/maps/search/?api=1&amp;query=SLAC+Centro+Medico+Maceio+Rua+Sao+Paulo" target="_blank" rel="noopener">Ver detalhes <span>→</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="interactive-unit-grid" id="interactive-unit-grid" aria-live="polite"></div>
+        <p class="interactive-units__empty" id="interactive-units-empty" hidden>Nenhuma unidade encontrada com esses filtros.</p>
+        <div class="interactive-units__more">
+          <button class="button button--soft" id="interactive-units-show-all" type="button">Ver todas as 9 unidades <span>⌄</span></button>
+        </div>
+        <noscript><p class="interactive-units__empty">Ative o JavaScript ou acesse a <a href="unidades.html">página completa de unidades</a>.</p></noscript>
       </div>
     </section>
 
