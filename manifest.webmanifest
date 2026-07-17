@@ -1,9 +1,21 @@
 {
   "name": "SLAC Centro Médico",
   "short_name": "SLAC",
-  "start_url": "./index.html",
+  "description": "Centro Médico, Diagnóstico e Análises Clínicas",
+  "start_url": ".",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#176fbd",
-  "icons": [{"src": "assets/logo-slac-transparent.png", "sizes": "1216x510", "type": "image/png", "purpose": "any"}]
+  "theme_color": "#075da8",
+  "icons": [
+    {
+      "src": "assets/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
