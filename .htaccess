@@ -1,3 +1,24 @@
+# SLAC CACHE FIX START
+
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+
+  <FilesMatch "\.(html?|php)$">
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header always set Pragma "no-cache"
+    Header always set Expires "0"
+  </FilesMatch>
+
+  <Files "limpar-cache.html">
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header always set Clear-Site-Data "\"cache\", \"storage\""
+  </Files>
+
+</IfModule>
+
+# SLAC CACHE FIX END
+
 Options -Indexes
 RewriteEngine On
 RewriteCond %{HTTPS} !=on

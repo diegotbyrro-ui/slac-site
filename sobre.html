@@ -22,6 +22,45 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-slac-20260717150647.png">
   <meta name="theme-color" content="#176fbd">
   <!-- SLAC FAVICON END -->
+<!-- SLAC CACHE CLEANUP START -->
+<script>
+(function () {
+  async function limparCacheAntigo() {
+    try {
+      if ("serviceWorker" in navigator) {
+        const registros = await navigator.serviceWorker.getRegistrations();
+
+        await Promise.all(
+          registros.map(function (registro) {
+            return registro.unregister();
+          })
+        );
+      }
+
+      if ("caches" in window) {
+        const nomes = await caches.keys();
+
+        await Promise.all(
+          nomes.map(function (nome) {
+            return caches.delete(nome);
+          })
+        );
+      }
+    } catch (erro) {
+      console.warn("Limpeza de cache SLAC:", erro);
+    }
+  }
+
+  window.addEventListener("load", limparCacheAntigo);
+
+  window.addEventListener("pageshow", function (evento) {
+    if (evento.persisted) {
+      window.location.reload();
+    }
+  });
+})();
+</script>
+<!-- SLAC CACHE CLEANUP END -->
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
